@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
@@ -16,9 +16,11 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 })
 
+// ✅ Metadata stays clean, no themeColor/viewport/colorScheme here
 export const metadata: Metadata = {
   title: "SecureAI - Enterprise-Grade Multi-Agent Fraud Detection System",
-  description: "Next-generation on-device AI-powered behavioral anomaly and fraud detection system with 99.9% accuracy and sub-second response times. Enterprise-grade security with zero data compromise.",
+  description:
+    "Next-generation on-device AI-powered behavioral anomaly and fraud detection system with 99.9% accuracy and sub-second response times. Enterprise-grade security with zero data compromise.",
   keywords: [
     "AI fraud detection",
     "behavioral analysis",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     "privacy-first",
     "real-time monitoring",
     "enterprise security",
-    "on-device AI"
+    "on-device AI",
   ],
   authors: [{ name: "SecureAI Team" }],
   creator: "SecureAI",
@@ -37,31 +39,31 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://secureai.dev'),
+  metadataBase: new URL("https://secureai.dev"),
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
   openGraph: {
     title: "SecureAI - Enterprise Fraud Detection",
     description: "AI-powered fraud detection with 99.9% accuracy",
-    url: 'https://secureai.dev',
-    siteName: 'SecureAI',
+    url: "https://secureai.dev",
+    siteName: "SecureAI",
     images: [
       {
-        url: '/og-image.png',
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: 'SecureAI Dashboard',
+        alt: "SecureAI Dashboard",
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'SecureAI - Enterprise Fraud Detection',
-    description: 'AI-powered fraud detection with 99.9% accuracy',
-    images: ['/og-image.png'],
+    card: "summary_large_image",
+    title: "SecureAI - Enterprise Fraud Detection",
+    description: "AI-powered fraud detection with 99.9% accuracy",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -69,41 +71,43 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   verification: {
-    google: 'your-google-verification-code',
+    google: "your-google-verification-code",
   },
-  category: 'technology',
-  classification: 'Fraud Detection System',
+  category: "technology",
+  classification: "Fraud Detection System",
   generator: "Next.js 14",
   applicationName: "SecureAI",
-  referrer: 'origin-when-cross-origin',
-  colorScheme: 'dark light',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#3b82f6' },
-    { media: '(prefers-color-scheme: dark)', color: '#1e40af' },
-  ],
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
-  manifest: '/manifest.json',
+  referrer: "origin-when-cross-origin",
+  manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: "/favicon.ico" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
+}
+
+// ✅ New: viewport is now a separate export
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#3b82f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1e40af" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  colorScheme: "dark light",
 }
 
 export default function RootLayout({
@@ -112,11 +116,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <meta name="theme-color" content="#3b82f6" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="SecureAI" />
